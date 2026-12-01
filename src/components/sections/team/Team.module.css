@@ -1,0 +1,44 @@
+.section {
+  padding-block: 60px 80px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+.member {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+}
+.key {
+  font: 400 13px/1 var(--font-display), serif;
+  font-style: italic;
+}
+.title {
+  margin: 0 0 10px;
+  font-size: clamp(34px, 3.6vw, 54px);
+  line-height: 0.95;
+}
+.rule {
+  border: 0;
+  border-top: 2px dotted var(--ink);
+  margin: 4px 0 0;
+  width: 100%;
+  max-width: 300px;
+}
+.caption,
+.sub {
+  margin: 0;
+  font: 500 11px/1.4 var(--font-mono), monospace;
+  letter-spacing: 0.06em;
+}
+.sub {
+  font-weight: 400;
+  text-transform: none;
+}
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 64px; }
+}

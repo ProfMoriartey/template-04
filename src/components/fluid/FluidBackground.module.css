@@ -1,0 +1,33 @@
+.canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100lvh;
+  z-index: -10;
+  pointer-events: none;
+  background: var(--paper);
+  opacity: 0;
+  filter: blur(32px);
+  scale: 1.08;
+  transition:
+    opacity 1000ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    filter 2200ms cubic-bezier(0.33, 1, 0.68, 1),
+    scale 2600ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.canvas[data-ready] {
+  opacity: 1;
+  filter: none;
+  scale: 1;
+}
+
+/* No WebGL2: plain paper */
+.canvas[data-fallback] {
+  opacity: 1;
+  filter: none;
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas { filter: none; scale: 1; transition: opacity 400ms linear; }
+}

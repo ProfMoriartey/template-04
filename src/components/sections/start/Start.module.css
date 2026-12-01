@@ -1,0 +1,32 @@
+.section {
+  padding-block: 80px 140px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.col {
+  grid-column: 2;
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.title {
+  margin: 0;
+  font-size: clamp(34px, 3.4vw, 52px);
+}
+.intro {
+  margin: 0;
+  max-width: 38ch;
+  font-size: 15px;
+}
+.pills {
+  display: grid;
+  gap: 8px;
+  margin-block: 8px 12px;
+}
+
+@media (max-width: 800px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .col { grid-column: 1; }
+}

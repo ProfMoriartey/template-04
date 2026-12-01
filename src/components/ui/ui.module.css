@@ -1,0 +1,107 @@
+/* Dark pills: links, copy buttons, chips */
+.pill {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--foam);
+  font: 500 12px/1.2 var(--font-mono), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.2s, color 0.2s;
+}
+.pill:hover,
+.pill:focus-visible {
+  background: var(--mark-butter);
+  color: var(--ink);
+}
+.pillIcon {
+  color: var(--mark-coral);
+  font-size: 13px;
+}
+.pill:hover .pillIcon { color: var(--ink); }
+.pillValue {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ASCII tables */
+.asciiBox {
+  width: 100%;
+  min-width: 0;
+}
+.ascii {
+  margin: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  line-height: 1.5;
+  white-space: pre;
+  color: var(--ink);
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* ASCII faces */
+.face {
+  margin: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(10px, 0.95vw, 13px);
+  line-height: 1.35;
+  white-space: pre;
+  color: var(--ink);
+  width: fit-content;
+}
+.eye {
+  display: inline-block;
+  width: 1ch;
+  text-align: center;
+  transition: translate 0.25s ease-out;
+}
+
+/* Note links with a preview card */
+.note {
+  position: relative;
+}
+.card {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 30;
+  width: min(300px, 80vw);
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--mark-butter);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 var(--ink);
+  font-family: var(--font-body), sans-serif;
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 6px;
+  transition: opacity 0.2s, translate 0.3s var(--ease-out);
+}
+/* Touch screens have no hover; the link itself is enough there */
+@media (hover: none) {
+  .card { display: none; }
+}
+.note:hover .card,
+.note:focus-within .card {
+  opacity: 1;
+  translate: 0 0;
+}
+.cardTitle {
+  font: 400 19px/1.1 var(--font-display), serif;
+  letter-spacing: -0.01em;
+}
+.cardBody {
+  font-size: 13px;
+  line-height: 1.45;
+}

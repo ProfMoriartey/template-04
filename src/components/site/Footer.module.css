@@ -1,0 +1,47 @@
+.footer {
+  position: relative;
+  padding-top: 120px;
+  overflow: hidden;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  max-width: 900px;
+  margin-left: max(var(--gutter), calc((100vw - var(--col)) / 2 + var(--gutter)));
+  padding-inline: 0;
+}
+.cols h2 {
+  margin: 0 0 12px;
+  font-weight: 500;
+}
+.cols ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.legal {
+  margin-top: 48px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.wordmark {
+  margin: 0;
+  font: italic 400 clamp(130px, 31vw, 520px) / 0.8 var(--font-display), serif;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  padding-left: 0.02em;
+  margin-top: 0.12em;
+  margin-bottom: -0.22em; /* the page edge crops the letters */
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

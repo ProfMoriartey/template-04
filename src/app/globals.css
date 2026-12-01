@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/*
+ * Brand tokens. Re-theme the template by changing this block only.
+ * The fluid background reads --paper, --film-hue and --film-strength at runtime, so keep colours as hex.
+ */
+:root {
+  --paper: #9fe4d8;        /* page ground under the fluid film */
+  --ink: #08213a;          /* text, dark pills */
+  --ink-soft: #2f4a5c;
+  --foam: #f4fbf9;         /* light text on ink, cards */
+  --mark-coral: #ff7a59;   /* highlighter 1 */
+  --mark-blue: #8a96ff;    /* highlighter 2 */
+  --mark-butter: #ffe27a;  /* highlighter 3 */
+  --mint: #c8f5ec;         /* fifth cursor colour */
+  --line: rgb(8 33 58 / 0.2);
+
+  /* Fluid film: hue shifts the shimmer (0–1 around the colour wheel), strength is how much film shows */
+  --film-hue: 0.42;
+  --film-strength: 0.4;
+
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --col: 1180px;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-foam: var(--foam);
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+  background: transparent;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+::selection { background: var(--mark-butter); color: var(--ink); }
+
+/* Lenis */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Shared type helpers */
+.type-serif {
+  font-family: var(--font-display), "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+.type-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tnum { font-variant-numeric: tabular-nums; }
+
+.wrap {
+  max-width: var(--col);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: fixed; left: 12px; top: -60px; z-index: 100;
+  background: var(--ink); color: var(--foam); padding: 8px 12px;
+}
+.skip-link:focus { top: 12px; }
+
+/* Highlighter marks. The box colour comes from data-colour. */
+.mark {
+  --mk: var(--mark-coral);
+  background: var(--mk);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.12em;
+  margin: 0 -0.04em;
+  color: inherit;
+}
+.mark[data-colour="blue"] { --mk: var(--mark-blue); }
+.mark[data-colour="butter"] { --mk: var(--mark-butter); }
+.mark sup {
+  font-family: var(--font-mono), monospace;
+  font-size: max(9px, 0.18em);
+  vertical-align: top;
+  margin-left: 0.25em;
+  position: relative;
+  top: 0.2em;
+  letter-spacing: 0;
+}
+
+/* Hover highlight for links: the colour is picked in LinkMarks.tsx */
+.link {
+  background: linear-gradient(var(--link-hl, transparent), var(--link-hl, transparent)) no-repeat 0 0 / 0 100%;
+  transition: background-size 0.25s var(--ease-out);
+  padding: 0 0.1em;
+  margin: 0 -0.1em;
+}
+.link:hover, .link:focus-visible { background-size: 100% 100%; }
+
+/*
+ * Build gate. Before the cursors type a section, its text is hidden so it never flashes in.
+ * html[data-js] is set before paint; the director adds data-built when a section is done.
+ * html[data-build-off] (reduced motion, or the 5 s safety timer) shows everything.
+ */
+html[data-js]:not([data-build-off]) [data-build]:not([data-built]):not([data-build-running]) {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Build layers, cursors and highlighter boxes (see components/build) */
+.build-layer { position: absolute; inset: 0; pointer-events: none; }
+.build-box { position: absolute; will-change: transform; }
+.build-cursor {
+  position: absolute; left: 0; top: 0; opacity: 0; will-change: transform;
+  --c: var(--mark-coral);
+}
+.build-cursor svg { display: block; overflow: visible; transform-origin: 1px 1px; }
+.build-cursor path { fill: var(--c); stroke: var(--ink); stroke-width: 1.1; stroke-linejoin: round; }
+.build-cursor span {
+  position: absolute; left: 12px; top: 16px; transform-origin: 0 0;
+  padding: 1px 5px; border-radius: 2px; white-space: nowrap;
+  background: var(--c); color: var(--ink);
+  font: 500 9px/1.35 var(--font-mono), monospace; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.mark[data-pending] { background: transparent; }

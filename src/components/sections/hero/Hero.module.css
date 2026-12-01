@@ -1,0 +1,50 @@
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: clamp(48px, 9vh, 110px);
+  padding-top: 120px;
+}
+.hero > :global(.wrap) {
+  width: 100%;
+}
+
+.pills {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.toc {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 40px;
+  font-size: 13px;
+}
+.tocLabel {
+  font: 400 12px/1 var(--font-display), serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 44px;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(46px, 6.4vw, 96px);
+  max-width: 13em;
+  text-wrap: balance;
+}
+
+@media (max-width: 640px) {
+  .toc { grid-template-columns: 1fr; gap: 8px; }
+  .toc ul { gap: 6px 18px; }
+}

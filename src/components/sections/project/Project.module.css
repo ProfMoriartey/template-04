@@ -1,0 +1,95 @@
+.section {
+  padding-block: 60px 140px;
+}
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 8px 40px;
+  margin-bottom: 32px;
+}
+.head > p { grid-column: 1 / -1; margin: 0; }
+.title {
+  margin: 0;
+  font-size: clamp(48px, 6vw, 92px);
+}
+.facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+  font-size: 14px;
+}
+.facts dt {
+  font: 500 10px/1.4 var(--font-mono), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.facts dd { margin: 0; }
+
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.main { grid-row: span 2; }
+.side {
+  display: grid;
+  gap: 16px;
+}
+.planWrap {
+  margin: 0;
+  padding: 14px;
+  background: var(--foam);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  display: grid;
+  gap: 8px;
+}
+.plan {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+}
+.outer { fill: none; stroke: var(--ink); stroke-width: 0.22; }
+.room { fill: none; stroke: var(--ink); stroke-width: 0.08; }
+.label {
+  font: 400 0.42px var(--font-display), serif;
+  fill: var(--ink);
+  text-anchor: middle;
+}
+.area {
+  font: 400 0.24px var(--font-mono), monospace;
+  fill: var(--ink-soft);
+  text-anchor: middle;
+}
+.swing { fill: none; stroke: var(--ink); stroke-width: 0.04; stroke-dasharray: 0.1 0.08; }
+.bar { fill: var(--ink); }
+.barHollow { fill: none; stroke: var(--ink); stroke-width: 0.03; }
+.tiny {
+  font: 400 0.28px var(--font-mono), monospace;
+  fill: var(--ink);
+  text-anchor: middle;
+}
+
+.caption {
+  margin: 16px 0 0;
+  font: 500 11px/1.4 var(--font-mono), monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .sheet { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .main { grid-column: 1 / -1; grid-row: auto; }
+  .side { grid-column: 1; }
+  .planWrap { grid-column: 2; }
+}
+@media (max-width: 560px) {
+  .sheet { grid-template-columns: minmax(0, 1fr); }
+  .side { grid-template-columns: 1fr 1fr; }
+  .side, .planWrap { grid-column: 1; }
+}

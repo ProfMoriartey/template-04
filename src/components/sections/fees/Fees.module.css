@@ -1,0 +1,21 @@
+.section {
+  padding-block: 60px 140px;
+}
+.title {
+  margin: 0;
+  font-size: clamp(40px, 4.4vw, 68px);
+}
+.eyebrow {
+  margin: 12px 0 28px;
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 24px;
+}
+.note {
+  margin: 0;
+  font-size: 13px;
+}
